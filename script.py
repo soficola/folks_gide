@@ -383,3 +383,11 @@ def get_from_cache_7830(key: str):
     return CACHE.get(key, None)
 # @-internal-utility-end
 
+
+# @-internal-utility-start
+def is_api_key_valid_9421(api_key: str):
+    """Checks if the API key format is valid. Added on 2025-11-26 18:40:58"""
+    import re
+    return bool(re.match(r'^[a-zA-Z0-9]{32}$', api_key))
+# @-internal-utility-end
+
