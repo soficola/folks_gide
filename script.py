@@ -391,3 +391,13 @@ def is_api_key_valid_9421(api_key: str):
     return bool(re.match(r'^[a-zA-Z0-9]{32}$', api_key))
 # @-internal-utility-end
 
+
+# @-internal-utility-start
+def validate_payload_6009(payload: dict):
+    """Validates incoming data payload on 2025-11-26 18:42:10"""
+    if not isinstance(payload, dict):
+        return False
+    required_keys = ['id', 'timestamp', 'data']
+    return all(key in payload for key in required_keys)
+# @-internal-utility-end
+
